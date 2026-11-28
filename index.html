@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bowling Piacenza | Bowling, realtà virtuale, sala giochi e feste</title>
+<meta name="description" content="Bowling Piacenza: piste da bowling, realtà virtuale, biliardo, air hockey, simulatori e feste di compleanno. Via Corrado Marazzani Visconti, accanto al cinema The Screen. Prenota su WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bowling Piacenza: bowling, giochi e feste">
+<meta property="og:description" content="Piste, realtà virtuale, sala giochi e feste di compleanno a Piacenza.">
+<meta property="og:locale" content="it_IT">
+<meta name="theme-color" content="#121212">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BowlingAlley","name":"Bowling Piacenza","description":"Bowling, realtà virtuale, sala giochi e feste di compleanno a Piacenza.","address":{"@type":"PostalAddress","streetAddress":"Via Corrado Marazzani Visconti","postalCode":"29122","addressLocality":"Piacenza","addressRegion":"PC","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":45.0288042,"longitude":9.694593},"hasMap":"https://maps.app.goo.gl/xme9xFQjXgYSxKvF6"}
+</script>
+<style>
+/* VOICE: sicura e asciutta, poche parole grandi, le foto parlano
+   IDEA: il tabellone segnapunti di una pista: righe sottili, numeri, un solo colore acceso
+   PICTURE: le foto vere del locale in una striscia d'apertura e in una griglia a mosaico
+   COLOUR e TYPE: carta calda e nero pieno, arancio segnale per azioni e numeri; Inter Tight variabile ospitato in locale
+   LAYOUT: titolo enorme a tutta larghezza, striscia di tre foto, mosaico esperienze, feste su nero, galleria a scorrimento, info, chiusura */
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light dark;--o:#FF5A1F;--o-d:#D9440F;
+--bg:light-dark(#F5F3EE,#0F0F10);--ink:light-dark(#121212,#F2F0EA);--soft:light-dark(#5E5B55,#A9A59C);--line:light-dark(#DDD8CE,#2A2A2C);--card:light-dark(#FFFFFF,#18181A);--dark:#121212}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.035em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,80px)}
+h3{font-size:24px;letter-spacing:-.02em;line-height:1.1}
+p{margin:0 0 12px}
+.wrap{max-width:1320px;margin:0 auto}
+.band{padding:clamp(64px,9vw,140px) max(4vw,16px)}
+.k{display:flex;gap:14px;align-items:baseline;font-size:14px;font-weight:600;color:var(--soft);margin:0 0 22px}
+.k b{color:var(--o);font-variant-numeric:tabular-nums}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:52ch}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px "Inter Tight",Arial,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn.o{background:var(--o);color:#fff}.btn.o:hover{background:var(--o-d)}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px currentColor;background:transparent;color:inherit}
+.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(4px)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1320px;margin:0 auto;padding:12px max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--o);display:block}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+nav a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{background:var(--line)}
+.hdr-cta{min-height:44px;padding:0 20px;font-size:15px}
+.menu-btn{display:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "Inter Tight",Arial,sans-serif;cursor:pointer}
+.notice{background:var(--dark);color:#F2F0EA;text-align:center;font-size:14px;padding:10px 16px}
+.notice b{color:var(--o)}
+.notice[hidden]{display:none}
+/* hero */
+.hero{padding:clamp(40px,7vw,104px) max(4vw,16px) clamp(32px,4vw,56px)}
+.hero h1{font-size:clamp(64px,13.5vw,212px);line-height:.86;letter-spacing:-.055em}
+.hero h1 span{color:var(--o)}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px)}
+.hero-row .lede{margin:0}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.strip{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:12px;padding:0 max(4vw,16px);max-width:1320px;margin:0 auto}
+.ph{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#2A2A2C,#121212);color:#F2F0EA}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.04)}
+.ph.noimg img{display:none}
+.ph .cap{position:absolute;left:16px;bottom:14px;right:16px;font-weight:600;font-size:15px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.ph .cap{z-index:1}
+.strip .ph{height:clamp(220px,34vw,480px)}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:1320px;margin:clamp(56px,7vw,96px) auto 0}
+.facts div{padding:28px 24px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts strong{display:block;font-size:clamp(34px,4vw,56px);letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+.facts strong em{font-style:normal;color:var(--o)}
+.facts span{color:var(--soft);font-size:15px}
+/* bento */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(180px,19vw,260px);gap:12px}
+.bento .ph:nth-child(1){grid-column:span 4;grid-row:span 2}
+.bento .ph:nth-child(2){grid-column:span 2;grid-row:span 2}
+.bento .ph:nth-child(n+3){grid-column:span 3}
+.bento .ph .cap{font-size:20px;letter-spacing:-.02em}
+.bento .ph .cap small{display:block;font-weight:500;font-size:14px;opacity:.85;letter-spacing:0;margin-top:2px}
+/* party */
+.party{background:var(--dark);color:#F2F0EA}
+.party .k{color:#A9A59C}
+.party .lede{color:#B8B4AB}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.plist{list-style:none;margin:32px 0;padding:0;border-top:1px solid #2E2E30}
+.plist li{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid #2E2E30;font-size:18px}
+.plist li b{color:var(--o);font-variant-numeric:tabular-nums;width:28px;flex:none}
+.form{background:#1C1C1E;border-radius:24px;padding:clamp(24px,3vw,36px);display:grid;gap:16px}
+.form h3{font-size:28px}
+label{display:grid;gap:7px;font-size:14px;font-weight:600;color:#C9C5BC}
+input,select,textarea{font:16px "Inter Tight",Arial,sans-serif;width:100%;min-height:52px;padding:13px 15px;border-radius:12px;border:1.5px solid #333336;background:#121212;color:#F2F0EA}
+input:focus,select:focus,textarea:focus{border-color:var(--o);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:#FF8A60;font-weight:600;margin:0;min-height:1.2em;font-size:15px}
+.ok{display:none;gap:10px;border:1.5px solid var(--o);border-radius:14px;padding:16px}
+.ok.show{display:grid}
+.note{font-size:14px;color:var(--soft);margin:0}
+.party .note{color:#8E8A82}
+.party-ph{height:clamp(240px,28vw,380px);margin-top:8px}
+/* gallery */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.gal .ph{flex:0 0 clamp(260px,30vw,420px);height:clamp(300px,32vw,460px);scroll-snap-align:start}
+.galnav{display:flex;gap:8px}
+.circle{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.circle:hover{background:var(--ink);color:var(--bg)}
+/* info */
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);border-top:1px solid var(--line);padding-top:40px}
+.info h3{margin-bottom:18px}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.today td{color:var(--o);font-weight:700}
+address{font-style:normal;font-size:20px;line-height:1.4;margin-bottom:16px}
+.tlink{font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--o);padding-bottom:2px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 40px 16px 0;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:22px;color:var(--o);font-weight:400}
+details[open] summary::after{content:"−"}
+details p{color:var(--soft);padding:0 0 16px;margin:0;font-size:16px}
+/* close */
+.close{text-align:left}
+.close h2{font-size:clamp(56px,10vw,160px);line-height:.88;letter-spacing:-.05em}
+.close h2 span{color:var(--o)}
+.close .row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:40px}
+footer{border-top:1px solid var(--line);padding:32px max(4vw,16px) 100px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:#1F9D55;color:#fff;text-decoration:none;font-weight:600;padding:0 20px 0 14px;height:54px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.fab svg{width:26px;height:26px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.ph img,.btn,.btn .ar{transition:none}}
+@media(max-width:980px){.pgrid{grid-template-columns:1fr}.info{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .ph:nth-child(1){grid-column:span 2}.bento .ph:nth-child(2){grid-column:span 2;grid-row:span 1}.bento .ph:nth-child(n+3){grid-column:span 1}}
+@media(max-width:760px){nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,16px) 16px}nav.open{display:block}nav ul{flex-direction:column}.menu-btn{display:block}.hdr-cta{display:none}.strip{grid-template-columns:1fr 1fr}.strip .ph:first-child{grid-column:span 2}.strip .ph{height:200px}.info{grid-template-columns:1fr}.two{grid-template-columns:1fr}.fab span{display:none}.fab{padding:0;width:56px;justify-content:center}}
+@media(max-width:480px){.bento{grid-template-columns:1fr;grid-auto-rows:220px}.bento .ph:nth-child(n){grid-column:span 1;grid-row:span 1}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="logo" href="#top" aria-label="Bowling Piacenza, inizio pagina"><i></i>Bowling Piacenza</a>
+<nav id="nav" aria-label="Menu principale"><ul>
+<li><a href="#esperienze">Esperienze</a></li><li><a href="#feste">Feste</a></li><li><a href="#galleria">Galleria</a></li><li><a href="#info">Orari e info</a></li>
+</ul></nav>
+<a class="btn o hdr-cta waLink" href="#" target="_blank" rel="noopener" data-msg="Ciao! Vorrei prenotare una pista.">Prenota</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</header>
+<div class="notice" id="notice" hidden></div>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<p class="k"><b>●</b> Piacenza · accanto al cinema The Screen</p>
+<h1>Gioca.<br>Ridi.<br><span>Rigioca.</span></h1>
+<div class="hero-row">
+<p class="lede">Bowling, realtà virtuale, biliardo e una grande sala giochi. Tutto sotto lo stesso tetto, per una serata tra amici, in famiglia o con i colleghi.</p>
+<div class="acts">
+<a class="btn o waLink" href="#" target="_blank" rel="noopener" data-msg="Ciao! Vorrei sapere disponibilità e prezzi delle piste.">Prenota su WhatsApp <span class="ar">→</span></a>
+<a class="btn ghost" href="#feste">Feste di compleanno</a>
+</div>
+</div>
+</div>
+</section>
+<div class="strip">
+<figure class="ph reveal" data-photo="hall" style="margin:0"><figcaption class="cap"></figcaption></figure>
+<figure class="ph reveal" data-photo="shoes" style="margin:0"><figcaption class="cap"></figcaption></figure>
+<figure class="ph reveal" data-photo="vr" style="margin:0"><figcaption class="cap"></figcaption></figure>
+</div>
+
+<div class="facts reveal" style="padding:0 max(4vw,16px)">
+<div><strong>Bowling</strong><span>Piste per tutte le età</span></div>
+<div><strong>VR<em>.</em></strong><span>Realtà virtuale e simulatori</span></div>
+<div><strong>Sala giochi</strong><span>Dal biliardo all'air hockey</span></div>
+<div><strong>Feste</strong><span>Compleanni ed eventi su misura</span></div>
+</div>
+
+<section class="band" id="esperienze">
+<div class="wrap">
+<div class="head">
+<div><p class="k"><b>01</b> Esperienze</p><h2>Più di una pista.</h2></div>
+<p class="lede">Si comincia con uno strike e si finisce con la rivincita a air hockey. Scegli da dove partire.</p>
+</div>
+<div class="bento" id="bento"></div>
+</div>
+</section>
+
+<section class="band party" id="feste">
+<div class="wrap pgrid">
+<div>
+<p class="k"><b>02</b> Feste di compleanno</p>
+<h2>Il compleanno di cui parleranno tutti.</h2>
+<p class="lede" style="margin-top:24px">È il motivo per cui tante famiglie di Piacenza ci scelgono. Voi portate il festeggiato, noi pensiamo al resto.</p>
+<ol class="plist" id="plist"></ol>
+<p class="note" id="pnote"></p>
+<figure class="ph party-ph reveal" data-photo="racing" style="margin:28px 0 0"><figcaption class="cap"></figcaption></figure>
+</div>
+<form class="form" id="pform" novalidate>
+<h3>Organizza la festa</h3>
+<p class="note">Compila: la richiesta si apre pronta su WhatsApp.</p>
+<label>Il tuo nome<input id="fName" autocomplete="name"></label>
+<div class="two"><label>Data<input id="fDate" type="date"></label><label>Invitati<input id="fGuests" type="number" min="1" max="99" value="12" inputmode="numeric"></label></div>
+<div class="two"><label>Tipo di festa<select id="fType"><option>Compleanno bambini</option><option>Compleanno ragazzi</option><option>Festa tra amici</option><option>Evento aziendale</option></select></label><label>Età del festeggiato<input id="fAge" type="number" min="1" max="99" inputmode="numeric" placeholder="es. 9"></label></div>
+<label>Note<textarea id="fNotes" rows="3" placeholder="Torta, orario preferito, allergie da segnalare…"></textarea></label>
+<p class="err" id="fErr" role="alert"></p>
+<button class="btn o" type="submit">Prepara la richiesta <span class="ar">→</span></button>
+<div class="ok" id="ok" aria-live="polite"><p style="margin:0"><b>Richiesta pronta.</b> Tocca il pulsante per inviarla.</p><a class="btn o" id="okLink" href="#" target="_blank" rel="noopener">Apri WhatsApp</a></div>
+</form>
+</div>
+</section>
+
+<section class="band" id="galleria">
+<div class="wrap">
+<div class="head">
+<div><p class="k"><b>03</b> Galleria</p><h2>Dentro il locale.</h2></div>
+<div class="galnav"><button class="circle" id="prev" aria-label="Foto precedenti">←</button><button class="circle" id="next" aria-label="Foto successive">→</button></div>
+</div>
+<div class="gal" id="gal" tabindex="0" aria-label="Galleria fotografica, scorri in orizzontale"></div>
+</div>
+</section>
+
+<section class="band" id="info" style="padding-top:0">
+<div class="wrap">
+<p class="k"><b>04</b> Orari e info</p>
+<div class="info">
+<div><h3>Orari</h3><table aria-label="Orari di apertura"><tbody id="hours"></tbody></table><p class="note" style="margin-top:12px">Orari e prezzi confermati dallo staff in base al giorno.</p></div>
+<div><h3>Dove siamo</h3><address>Via Corrado Marazzani Visconti<br>29122 Piacenza (PC)</address><p class="note" style="margin-bottom:18px">Zona commerciale accanto al cinema The Screen. Ampio parcheggio. Ingresso, bagni e parcheggio accessibili in sedia a rotelle.</p><a class="tlink mapsLink" href="#" target="_blank" rel="noopener">Apri in Google Maps ↗</a></div>
+<div><h3>Domande</h3><div id="faq"></div></div>
+</div>
+</div>
+</section>
+
+<section class="band close">
+<div class="wrap">
+<h2>La prossima<br>partita è <span>tua.</span></h2>
+<div class="row">
+<p class="lede">Scrivici giorno, orario e quante persone siete. Ti rispondiamo con disponibilità e prezzi.</p>
+<div class="acts"><a class="btn o waLink" href="#" target="_blank" rel="noopener" data-msg="Ciao! Vorrei prenotare.">Scrivici su WhatsApp <span class="ar">→</span></a><a class="btn ghost reviewLink" href="#" target="_blank" rel="noopener">Lascia una recensione</a></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span id="legal"></span>
+<span>WhatsApp <span class="cWa"></span> · Tel. <span class="cPhone"></span> · <span class="cEmail"></span></span>
+</div>
+</footer>
+<a class="fab waLink" href="#" target="_blank" rel="noopener" data-msg="Ciao! Vorrei informazioni." aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
+
+<script>
+{
+/* ================= CONFIGURAZIONE: modificare solo questo blocco ================= */
+const G = id => "https://lh3.googleusercontent.com/gps-cs-s/" + id + "=w1600-h1200-k-no";
+const CONFIG = {
+  whatsapp: "390000000000",          // DA CONFERMARE: 39 + numero, solo cifre
+  phone: "da confermare",
+  email: "da confermare",            // NON usare il vecchio dominio bowlingpiacenza.it
+  mapsUrl: "https://maps.app.goo.gl/xme9xFQjXgYSxKvF6",
+  reviewUrl: "https://maps.app.goo.gl/xme9xFQjXgYSxKvF6", // link "Chiedi recensioni" del profilo Google
+  notice: "<b>Riapertura in arrivo.</b> Scrivici su WhatsApp per sapere la data.", // "" per nascondere
+  company: "Ragione sociale e P.IVA da inserire",
+  hours: [ // 1=lunedì … 0=domenica · DA CONFERMARE
+    {d:1,l:"Lunedì",h:"Chiuso"},{d:2,l:"Martedì",h:"16:00–23:00"},{d:3,l:"Mercoledì",h:"16:00–23:00"},{d:4,l:"Giovedì",h:"16:00–23:00"},
+    {d:5,l:"Venerdì",h:"16:00–01:00"},{d:6,l:"Sabato",h:"10:00–01:00"},{d:0,l:"Domenica",h:"10:00–23:00"}],
+  party: { items:["Area riservata per la festa","Partite di bowling per tutti","Scarpe da bowling incluse","Merenda, bibite e spazio torta","Staff dedicato"], note:"Pacchetto e prezzi da confermare con lo staff." },
+  /* FOTO TEMPORANEE: prese dalle foto pubblicate dal locale su Google Maps.
+     Per sostituirle: mettere i file in site/img/ e scrivere es. src:"img/piste.jpg" */
+  photos: {
+    hall:      {src:G("ANWiy9TB9XMYMlH8S6ohNshQgzYgdla54mdzJ2TEAoUF9ryGACUA1iOmbMhY6MHWVK4K7sXgI6a1nbn7LOjfYxeczuJOR41BoR5Kht2wuktpAPFbesy8Zzauhq_fIKdIKodYQS4QmIY5"), alt:"La sala con i giochi e le piste"},
+    shoes:     {src:G("ANWiy9QSEMpsPzulfEdsHBhCjRezuzCBsn9IvPzSY0F6keIIP0bgvBu-3rqtoVHvsn0zsjKCt4DNT5Exv8pyvJXR9Z0GmQnn44413ghIlP7Fay6y3fptGX1YZvLNkQFbgpNtMNXK1BI"), alt:"Scarpe da bowling"},
+    vr:        {src:G("ANWiy9T0tEDGS0PmxYlczXme1mZgKzq6RihdfpaEGYCRTjCZN5FtP8UdQl28NscF15vVOoGwS8Yhv_eDxToNY9YyukkxQK79ODYjNFx2O7OIJQW85VLccNtqTXbKnULll9rTSCTcNE4ruw"), alt:"Realtà virtuale"},
+    lanes:     {src:G("ANWiy9Rjib8NDcukt9-5pzJJGDU86gwKVNJ-i7tpwRUboyBKMWPWcXRxheytdRycV1hvFjL_e7zZjQbE1dCy0krr2hF58jQBfUYnpGGhumGTHof-U28_boqfzCJEjfF_f1CgyMHBMoc"), alt:"Le piste da bowling"},
+    moto:      {src:G("ANWiy9Qv4LOJfFDA3xXgjfViPY9InEztwxo-ou9zZB4ppc6avB1rQL60MHeSv1E8vNAZ8gffDJ_b6zlQLVqHH5YC37G4bqQt7dnygOZJhLJWxk61cHTIu2zRBWXDDMHdGfFPYcBTnhFl"), alt:"Simulatori di moto"},
+    billiards: {src:G("ANWiy9QmFzfhVLKIIcspDdzwHnYrte1O5-tKah8Gz29QWKuhOlD3hrrc7xjtVPd8ma461UrNtA-UtFzeSS38_9NFcu9sbayvjceTHmZgcV7EHEC9baNiiUwDbcrx9gwvJPuf_r1E5izO"), alt:"Biliardo"},
+    airhockey: {src:G("ANWiy9QxW3NYoJeGSe3bLFqB9wurkex21IXJ0XZXeMXoX7PuzwmG-jfdT8XtQao0FDIfY3jB9KJpE3BLXzUabEfpwq5m8CkWAshHil3wRjOljNim2cLe7k0UBRqOy2fwTLZp7xrDAIQ"), alt:"Air hockey"},
+    racing:    {src:G("ANWiy9SUR1WsTDAydyxf_ulC_oBFk3yg4gO66RLbQceST6MISUQ8JQh5Hy3c00wyDvhaJgqhtTM-eC1mEI8WzXbG7FHbG-Rn3AUKoY5Yr9xnSO_1vYCN9lTCXvcwA5YGiAFTJ1hxfgI"), alt:"Simulatore di guida"},
+    foosball:  {src:G("ANWiy9SzV6VUTIPzpf3x0GucUVuwsF_SbzmWh7TKqCZpdU8W4VKuFXrUaV1IBeRGdNxQM7XWlIP0lLHqaHUk2feNDv1gUsohJimPOyHyR5b2Y0ZEm9LrhQe27X_FS2D-SVYBW__s6NGjRw"), alt:"Calcio balilla"},
+    shooter:   {src:G("ANWiy9Q7Lw68M65IwBik84Kc_LEC4bqIuq7BZja8IkSsluK2XJCgbzLiQ0d7PUundCgvEi5wi6JTuSYFIZP5-VPq7dBxmSQUpLffl9S9YPrMuvLJXmMGAGsZRSH7afEK2SsaT3LdFQ0Qjg"), alt:"Giochi di tiro"},
+    vrride:    {src:G("ANWiy9Tn8jF1MpMVvQuN38RuFbDmj3GW3YyYaysQxsdePrB70lvi0hatEGmM8wC76I_6CZiA0kmrpTNkusXmMWVUvEJMbFHLrKWTGogkC_SeUx91tR2KRVhMo8nXu7dnsJg5sQWM_HU"), alt:"Simulatore in realtà virtuale"},
+    cabinets:  {src:G("ANWiy9ThGetJCkjS69D5IkR0OwHwZRwOd6g1Jo3MybHIphusVzCBJqPcUfaGEacfD0lDq-m3GAokuYNyQLOcPvb40JrJjWGGtOHqxlMhQvaG_6_pOaxOgEl9L3ZwwUbWtqCRyGxAj_0"), alt:"Giochi a premi"},
+    ice:       {src:G("ANWiy9RJOe1e7QYxkAZeHZsnfj5OXa9vX5gExQuEjLVCsUjQ69x372cu-l1SzzMjKYKC_zgS9RNbI1-x98QoKB85abqW83qWFGlZ8oimB_f62pZk1kpad-5K4o-i_sl0DGZMBBAs2jrH"), alt:"Giochi per bambini"}
+  }
+};
+const BENTO = [
+  ["lanes","Bowling","Piste per principianti e campioni"],
+  ["vr","Realtà virtuale","Visori e poltrone immersive"],
+  ["moto","Simulatori","Moto e auto da corsa"],
+  ["billiards","Biliardo","Una partita tra un tiro e l'altro"],
+  ["airhockey","Air hockey","La rivincita più veloce"],
+  ["foosball","Calcio balilla","Il classico che non stanca mai"]];
+const GALLERY = ["hall","lanes","shoes","vr","vrride","moto","racing","shooter","billiards","airhockey","foosball","cabinets","ice"];
+const FAQ = [
+  ["Come prenoto?","Scrivici su WhatsApp con giorno, orario e numero di persone: ti confermiamo disponibilità e prezzo."],
+  ["Serve saper giocare?","No. Ti spieghiamo tutto in un minuto e per i più piccoli ci sono palle leggere."],
+  ["Fate feste aziendali?","Sì: team building, cene di Natale e tornei tra colleghi."],
+  ["Il locale è accessibile?","Sì, ingresso, bagni e parcheggio sono accessibili in sedia a rotelle."]];
+
+const $ = id => document.getElementById(id), $$ = s => document.querySelectorAll(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa = m => "https://wa.me/" + CONFIG.whatsapp + (m ? "?text=" + encodeURIComponent(m) : "");
+const tile = (key, cap, sub) => `<figure class="ph reveal" data-photo="${esc(key)}" style="margin:0"><figcaption class="cap">${esc(cap||"")}${sub?`<small>${esc(sub)}</small>`:""}</figcaption></figure>`;
+
+$("bento").innerHTML = BENTO.map(([k,c,s]) => tile(k,c,s)).join("");
+$("gal").innerHTML = GALLERY.map(k => tile(k, CONFIG.photos[k]?.alt)).join("");
+$$(".ph[data-photo]").forEach(f => {
+  const p = CONFIG.photos[f.dataset.photo]; if (!p) { f.classList.add("noimg"); return; }
+  const img = new Image(); img.alt = p.alt; img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+  img.onerror = () => { f.classList.add("noimg"); const c = f.querySelector(".cap"); if (c && !c.textContent) c.textContent = p.alt; };
+  img.src = p.src; f.prepend(img);
+});
+$("plist").innerHTML = CONFIG.party.items.map((x,i) => `<li><b>${String(i+1).padStart(2,"0")}</b>${esc(x)}</li>`).join("");
+$("pnote").textContent = CONFIG.party.note;
+$("faq").innerHTML = FAQ.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+const today = new Date().getDay();
+$("hours").innerHTML = CONFIG.hours.map(r => `<tr class="${r.d===today?"today":""}"><td>${esc(r.l)}</td><td>${esc(r.h)}</td></tr>`).join("");
+if (CONFIG.notice) { $("notice").innerHTML = CONFIG.notice; $("notice").hidden = false; }
+$$(".waLink").forEach(a => a.href = wa(a.dataset.msg));
+$$(".mapsLink").forEach(a => a.href = CONFIG.mapsUrl);
+$$(".reviewLink").forEach(a => a.href = CONFIG.reviewUrl);
+$$(".cWa").forEach(e => e.textContent = "+" + CONFIG.whatsapp);
+$$(".cPhone").forEach(e => e.textContent = CONFIG.phone);
+$$(".cEmail").forEach(e => e.textContent = CONFIG.email);
+$("legal").textContent = "© " + new Date().getFullYear() + " Bowling Piacenza · " + CONFIG.company;
+
+const nav = $("nav"), mb = $("menuBtn");
+mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); mb.textContent = o ? "Chiudi" : "Menu"; });
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); mb.textContent = "Menu"; } });
+
+const gal = $("gal"), step = () => gal.clientWidth * .8;
+$("prev").addEventListener("click", () => gal.scrollBy({left:-step(), behavior:"smooth"}));
+$("next").addEventListener("click", () => gal.scrollBy({left:step(), behavior:"smooth"}));
+gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") gal.scrollBy({left:step()}); if (e.key === "ArrowLeft") gal.scrollBy({left:-step()}); });
+
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.12}) : null;
+$$(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+const tm = new Date(); tm.setDate(tm.getDate()+1); $("fDate").min = tm.toISOString().slice(0,10);
+$("pform").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = $("fName").value.trim(), d = $("fDate").value;
+  if (!n || !d) { $("fErr").textContent = "Inserisci il tuo nome e la data della festa."; $("ok").classList.remove("show"); return; }
+  $("fErr").textContent = "";
+  const day = new Date(d + "T12:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+  const age = $("fAge").value ? `, festeggiato di ${$("fAge").value} anni` : "";
+  const notes = $("fNotes").value.trim();
+  $("okLink").href = wa(`Ciao! Sono ${n}. Vorrei organizzare: ${$("fType").value}${age}, ${day}, circa ${$("fGuests").value} invitati.${notes ? " Note: " + notes : ""}`);
+  $("ok").classList.add("show"); $("okLink").focus();
+});
+}
+</script>
+</body>
+</html>
